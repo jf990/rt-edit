@@ -1,7 +1,4 @@
 import './style.css'
-import javascriptLogo from './javascript.svg'
-import viteLogo from '/vite.svg'
-import { setupCounter } from './counter.js'
 import { Editor } from '@tiptap/core'
 import Document from '@tiptap/extension-document'
 import Paragraph from '@tiptap/extension-paragraph'
@@ -19,7 +16,7 @@ import Superscript from '@tiptap/extension-superscript'
 import HorizontalRule from '@tiptap/extension-horizontal-rule'
 
 const editor = new Editor({
-  element: document.querySelector('.element'),
+  element: document.querySelector('.scratchpad'),
   autofocus: "end",
   extensions: [
     Document,
@@ -49,31 +46,11 @@ const editor = new Editor({
   content: '<p>Hello World!</p>',
 });
 
-document.querySelector('#app').innerHTML = `
-  <div>
-    <a href="https://vite.dev" target="_blank">
-      <img src="${viteLogo}" class="logo" alt="Vite logo" />
-    </a>
-    <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">
-      <img src="${javascriptLogo}" class="logo vanilla" alt="JavaScript logo" />
-    </a>
-    <h1>Hello Vite!</h1>
-    <div class="card">
-      <button id="counter" type="button"></button>
-    </div>
-    <p class="read-the-docs">
-      Click on the Vite logo to learn more
-    </p>
-  </div>
-`;
-
 document.getElementById("bold-button").addEventListener("click", boldToggleEvent);
 document.getElementById("code-button").addEventListener("click", codeToggleEvent);
 document.getElementById("strike-button").addEventListener("click", strikeToggleEvent);
 document.getElementById("italic-button").addEventListener("click", italicToggleEvent);
 document.getElementById("done-button").addEventListener("click", doneEvent);
-
-setupCounter(document.querySelector('#counter'));
 
 function boldToggleEvent() {
   editor.chain().focus().toggleBold().run();
@@ -92,8 +69,8 @@ function strikeToggleEvent() {
 }
 
 function doneEvent() {
-  const text = editor.getHTML();
-  // const text = editor.getJSON();
+  // const text = editor.getHTML();
+  const text = JSON.stringify(editor.getJSON());
   // const text = editor.getText();
   document.getElementById("final-text").innerHTML = "<code><pre>" + text + "</pre></code>";
 }
